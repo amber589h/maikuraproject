@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Post{% endblock %}
+
+{% block header %}
+    <header class="bg-dark py-5">
+        <div class="container px-4 px-lg-5 my-5">
+            <div class="text-center text-white">
+                <h1 class="display-4 fw-bolder">HoloPrintPost</h1>
+                <p class="lead fw-normal text-white-50 mb-0">HoloPrintを投稿しよう</p>
+            </div>
+        </div>
+    </header>
+{% endblock %}
+
+{% block contents %}
+<section class="py-5">
+        <div class="container px-4 px-lg-5 mt-5">
+            <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+                <form method="POST" enctype="multipart/form-data" class="col offset-2">
+                    {% csrf_token %}
+                    <table>
+                        <tr>
+                            <th>カテゴリ</th>
+                            <td>{{ form.category}}</td>
+                        </tr>
+                        <br>
+                        <tr>
+                            <th>タイトル</th>
+                            <td>{{ form.title}}</td>
+                        </tr>
+                        <tr>
+                            <th>詳細</th>
+                            <td>{{ form.deep}}</td>
+                        </tr>
+                        <tr>
+                            <th>画像</th>
+                            <td>{{ form.image}}</td>
+                        </tr>
+                        <tr>
+                            <th>ファイル</th>
+                            <td>{{ form.holoprint}}</td>
+                        </tr>
+                    </table>
+                    <hr>
+                    <button type="submit">投稿</button>
+                </form>
+            </div>
+        </div>
+</section>
+{% endblock %}

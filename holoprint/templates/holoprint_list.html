@@ -1,0 +1,25 @@
+{% for record in object_list %}
+<div class="col mb-5">
+    
+    <div class="card h-100">
+        
+        <!-- Product 画像-->
+        <img class="card-img-top" src="{{ record.image.url }}"></img>
+        <!-- Product details-->
+        <div class="card-body p-4">
+            <div class="text-center">
+                <!-- Product 名前-->
+                <h5 class="fw-bolder">{{record.title}}</h5>
+                <!-- Product 投稿者-->
+                <small>{{record.user.username}}</small>
+            </div>
+        </div>
+        <!-- Product 詳細見るボタン用？-->
+        <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+            <!-- href="#"ここに詳細のurl入れる -->
+            <div class="text-center"><a class="btn btn-outline-dark mt-auto" onclick="location.href='{% url 'holoprint:holoprint_detail' record.pk %}'">詳細</a></div>
+            
+        </div>
+    </div>
+</div>
+{% endfor %}

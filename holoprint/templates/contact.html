@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}HoloPrintContact{% endblock %}
+        <!-- Header-->
+        {% block header %}
+        <header class="bg-dark py-5">
+            <div class="container px-4 px-lg-5 my-5">
+                <div class="text-center text-white">
+                    <h1 class="display-4 fw-bolder">Contact</h1>
+                    <p class="lead fw-normal text-white-50 mb-0">お問い合わせ</p>
+                </div>
+            </div>
+        </header>
+        {% endblock %}
+        <!-- Section-->
+        {% block contents %}
+        <section class="py-5">
+            <div class="container px-4 px-lg-5 mt-5">
+                <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+                    {% if messages %}
+                    <!-- 箇条書きのスタイルを無効にした<ul>タグでメッセージを出力 -->
+                    <ul class="list-unstyled" style="list-style: none;">
+                        <!-- forでmessagesを取り出す -->
+                        {% for message in messages %}
+                        <!-- message.tagsが存在する場合はclass属性にCSSのクラスを設定 -->
+                        <li {%if message.tags %} class="{{ message.tags }}" {% endif %}>
+                        <!-- messageに格納されているメッセージを出力 -->
+                        {{ message }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+
+
+                    <form method="post" >
+                    <!-- CSRF対策のためのテンプレートタグ -->
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                    
+                            <!-- <label>タグを生成-->
+                            {{ field.label_tag}}
+                            <!-- フィールドの設定値を<input>タグで出力-->
+                            {{ field }}
+                            <!-- <p>を追加-->
+                            <p class="help-block text-danger"></p>
+                            <!-- <input>タグを削除 -->
+                            <!-- <label>～</label>タグを削除 -->
+                    {% endfor %}
+                        <!-- 送信用のボタン -->
+                        <button type="submit"
+                                class="btn btn-primary"
+                                id="sendMessageButton">Send</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        {% endblock %}

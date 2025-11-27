@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Post Success{% endblock %}
+{% block header %}
+    <header class="bg-dark py-5">
+        <div class="container px-4 px-lg-5 my-5">
+            <div class="text-center text-white">
+                <h1 class="display-4 fw-bolder">Post_Success</h1>
+                <p class="lead fw-normal text-white-50 mb-0">投稿が完了しました</p>
+            </div>
+        </div>
+    </header>
+{% endblock %}
+
+
+
+
+{% block contents %}
+
+<br><br>
+<div class="container">
+    <div class="row">
+        <div class="col offset-2">
+            <p><a href="{% url 'holoprint:index' %}">ホームに戻る</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
